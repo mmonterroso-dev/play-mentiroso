@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mentiroso - El Juego</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body ontouchstart="">
+
+    <div class="main-container">
+        <h1 class="neon-title">MENTIROSO</h1>
+        
+        <div id="setup-section" class="game-panel">
+            <div class="input-group">
+                <label>Jugadores:</label>
+                <input type="number" id="num-players" min="3" max="15" placeholder="3" value="3">
+            </div>
+            
+            <div class="input-group">
+                <label>Impostores:</label>
+                <input type="number" id="num-impostors" min="1" max="3" placeholder="1" value="1">
+            </div>
+
+            <button id="btn-generate" class="btn-neon small">Continuar</button>
+        </div>
+
+        <div id="names-section" class="game-panel hidden">
+            <h3>Ingresen sus nombres:</h3>
+            <div id="players-list"></div>
+            <button id="btn-confirm-names" class="btn-neon big">CONFIRMAR JUGADORES</button>
+        </div>
+
+        <div id="modes-section" class="game-panel hidden">
+            <h3>Elige el modo:</h3>
+            <button id="btn-mode-prom" class="btn-neon big mode-btn">PROMO-2021</button>
+            
+            <div class="disabled-container">
+                <button class="btn-neon big mode-btn disabled" disabled>OBJETOS</button>
+                <small class="coming-soon">Próximamente</small>
+            </div>
+
+            <div class="disabled-container">
+                <button class="btn-neon big mode-btn disabled" disabled>COMIDAS</button>
+                <small class="coming-soon">Próximamente</small>
+            </div>
+        </div>
+
+        <div id="gameplay-section" class="hidden">
+            <h2 id="turn-indicator" class="turn-text">Turno de: ...</h2>
+            
+            <div class="card-container">
+                <div class="card" id="game-card">
+                    <div class="card-face card-front">
+                        <div class="fingerprint-icon"></div>
+                        <p>Mantén presionado</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <h2 id="secret-word">...</h2>
+                        <p class="role-desc">Suelta para pasar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div id="hold-progress" class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
