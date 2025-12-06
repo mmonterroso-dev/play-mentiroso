@@ -59,7 +59,6 @@ body {
 
 .hidden { display: none !important; }
 
-/* Inputs */
 .input-group { margin-bottom: 15px; text-align: left; }
 .input-group label { display: block; margin-bottom: 5px; color: var(--neon-blue); }
 

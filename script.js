@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Referencias
     const setupSection = document.getElementById('setup-section');
     const namesSection = document.getElementById('names-section');
     const modesSection = document.getElementById('modes-section');
@@ -19,7 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const turnIndicator = document.getElementById('turn-indicator');
     const secretWordDisplay = document.getElementById('secret-word');
 
-    // Estado del Juego
     let gameState = {
         players: [], 
         totalImpostors: 1,
@@ -32,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let holdDuration = 1500; // 1.5 segundos
     let isCardRevealed = false;
 
-    // --- 1. VALIDACIÓN ---
     btnGenerate.addEventListener('click', () => {
         let pCount = parseInt(inputPlayers.value);
         let iCount = parseInt(inputImpostors.value);
@@ -70,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
         namesSection.classList.remove('hidden');
     });
 
-    // --- 2. CONFIRMACIÓN ---
     btnConfirmNames.addEventListener('click', () => {
         const inputs = document.querySelectorAll('.player-name-input');
         const tempNames = [];
@@ -96,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modesSection.classList.remove('hidden');
     });
 
-    // --- 3. MODOS ---
     btnModeProm.addEventListener('click', async () => {
         try {
             const response = await fetch('promocion.json');
@@ -113,14 +108,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- LÓGICA DE PARTIDA ---
     function startGameRound() {
         const randomIndex = Math.floor(Math.random() * gameState.promWords.length);
         gameState.secretWord = gameState.promWords[randomIndex];
 
         gameState.players.forEach(p => p.isImpostor = false);
 
-        // Algoritmo para no repetir posiciones
         let availableIndices = [...Array(gameState.players.length).keys()];
         let assigned = 0;
 
@@ -170,9 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (navigator.vibrate) navigator.vibrate(50);
     }
 
-    // --- FASE FINAL: REVELACIÓN ---
     function finishDistribution() {
-        // Fase 1: Botón para revelar
         gameplaySection.innerHTML = `
             <div class="game-panel">
                 <h2 style="color:var(--neon-green)">¡Todos saben su rol!</h2>
@@ -186,7 +177,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showResults() {
-        // Fase 2: Mostrar culpables
         const impostors = gameState.players.filter(p => p.isImpostor);
         
         let html = `
@@ -211,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
         gameplaySection.innerHTML = html;
     }
 
-    // --- TOUCH EVENTS ---
     function startHold(e) {
         if (isCardRevealed) return;
         card.classList.add('shaking');
