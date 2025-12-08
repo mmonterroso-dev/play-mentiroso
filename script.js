@@ -12,11 +12,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnGenerate = document.getElementById('btn-generate');
     const btnConfirmNames = document.getElementById('btn-confirm-names');
     const btnModeProm = document.getElementById('btn-mode-prom');
+    const btnModeFood = document.getElementById('btn-mode-food');
+    const btnModeObjects = document.getElementById('btn-mode-objects');
     
     const card = document.getElementById('game-card');
     const progressBar = document.getElementById('hold-progress');
     const turnIndicator = document.getElementById('turn-indicator');
     const secretWordDisplay = document.getElementById('secret-word');
+
+    const btnChangeWord = document.getElementById('btn-change-word');
+
 
     let gameState = {
         players: [], 
@@ -92,6 +97,12 @@ document.addEventListener('DOMContentLoaded', () => {
         modesSection.classList.remove('hidden');
     });
 
+    btnChangeWord.addEventListener('click', () => {
+        if (confirm("¿Quieres cambiar la palabra y reiniciar la ronda?")) {
+            newWordRound();
+        }
+    });
+
     btnModeProm.addEventListener('click', async () => {
         try {
             const response = await fetch('promocion.json');
@@ -105,6 +116,38 @@ document.addEventListener('DOMContentLoaded', () => {
             startGameRound();
         } catch (error) {
             alert("Error: No se encontró 'promocion.json'.");
+        }
+    });
+
+    btnModeFood.addEventListener('click', async () => {
+        try {
+            const response = await fetch('comidas.json');
+            if (!response.ok) throw new Error("Error cargando JSON");
+            gameState.promWords = await response.json();
+            
+            if (gameState.promWords.length === 0) {
+                alert("El archivo de comidas está vacío.");
+                return;
+            }
+            startGameRound();
+        } catch (error) {
+            alert("Error: No se encontró 'comidas.json'.");
+        }
+    });
+
+    btnModeObjects.addEventListener('click', async () => {
+        try {
+            const response = await fetch('objetos.json');
+            if (!response.ok) throw new Error("Error cargando JSON");
+            gameState.promWords = await response.json();
+            
+            if (gameState.promWords.length === 0) {
+                alert("El archivo de objetos está vacío.");
+                return;
+            }
+            startGameRound();
+        } catch (error) {
+            alert("Error: No se encontró 'objetos.json'.");
         }
     });
 
@@ -131,6 +174,24 @@ document.addEventListener('DOMContentLoaded', () => {
         gameplaySection.classList.remove('hidden');
         updateTurnUI();
     }
+
+    function newWordRound() {
+        const randomIndex = Math.floor(Math.random() * gameState.promWords.length);
+        gameState.secretWord = gameState.promWords[randomIndex];
+        gameState.players.forEach(p => p.isImpostor = false);
+        let availableIndices = [...Array(gameState.players.length).keys()];
+        let assigned = 0;
+
+        while (assigned < gameState.totalImpostors) {
+            const randomPos = Math.floor(Math.random() * availableIndices.length);
+            const playerIndex = availableIndices[randomPos];
+            gameState.players[playerIndex].isImpostor = true;
+            availableIndices.splice(randomPos, 1);
+            assigned++;
+        }
+        gameState.currentPlayerIndex = 0;
+        updateTurnUI();
+    }   
 
     function updateTurnUI() {
         if (gameState.currentPlayerIndex >= gameState.players.length) {
